@@ -36,17 +36,14 @@
   roles:
     - role: buluma.bootstrap
     - role: buluma.mysql
+      mysql_databases:
+        - name: test_db
     - role: buluma.buildtools
     - role: buluma.epel
     - role: buluma.python_pip
     - role: buluma.postgres
 
   tasks:
-    - name: Create test_db in mysql
-      ansible.mysql.mysql_db:
-        name: test_db
-        state: present
-
     - name: Install psycopg2-binary
       ansible.builtin.pip:
         name: psycopg2-binary
